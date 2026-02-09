@@ -120,6 +120,14 @@ body.dark {
  
 }
 
+
+.containr { 
+  max-width: 1100px; 
+  margin-inline: auto; 
+  padding-inline: 16px; 
+  width: 100%;
+  
+}
 .مجانا{ 
 
   font-size: 25px;
@@ -302,12 +310,6 @@ body.dark {
     flex-wrap: nowrap;
     justify-content: flex-start;
   }
-}
-
-.vid{
-  align-items: center;
-  justify-content: center;
-  scale: 10px;
 }
 
 /* About */
@@ -1567,6 +1569,16 @@ body.light .video-title { color: var(--text-primary); }
   .about .about-grid{ grid-template-columns: 1fr 320px; }
   .features-grid{ grid-template-columns: repeat(2, 1fr); }
   .nav-toggle{ display:none; }
+}
+
+@media (min-width: 1024px){
+  .container{ max-width: 1200px; }
+  .hero{ padding-block: 80px; }
+  .hero-title{ font-size: 2.8rem; }
+  .features-grid{ grid-template-columns: repeat(3, 1fr); }
+  .nav-toggle{ display:none; }
+  .nav-list{ gap: 20px; }
+  .footer-inner{ padding-inline: 8px; }
 }
 
 /* ===== Navbar responsive improvements ===== */

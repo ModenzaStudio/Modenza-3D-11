@@ -41,24 +41,24 @@ document.addEventListener('DOMContentLoaded', () => {
 	const themeBtn = document.querySelector('.theme-toggle');
 	const body = document.body;
 	const saved = localStorage.getItem('theme');
-
-	function applyTheme(isDark) {
+	// initialize: saved preference -> otherwise use system preference
+	if (saved) {
+		const isDark = saved === 'dark';
 		body.classList.toggle('dark', isDark);
 		body.classList.toggle('light', !isDark);
 		if (themeBtn) {
 			themeBtn.textContent = isDark ? '☀️' : '🌙';
 			themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
 		}
-	}
-
-	// initialize: saved preference -> otherwise use system preference
-	if (saved) {
-		applyTheme(saved === 'dark');
 	} else {
 		const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-		applyTheme(prefersDark);
+		body.classList.toggle('dark', prefersDark);
+		body.classList.toggle('light', !prefersDark);
+		if (themeBtn) {
+			themeBtn.textContent = prefersDark ? '☀️' : '🌙';
+			themeBtn.setAttribute('aria-pressed', prefersDark ? 'true' : 'false');
+		}
 	}
-
 	if (themeBtn) {
 		themeBtn.addEventListener('click', () => {
 			const isDark = body.classList.toggle('dark');
@@ -311,11 +311,19 @@ if (!zoomAction || !zoomNote || !zoomSchedule) {
   modalClose.addEventListener('click', closeModal);
   modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+})();
 
-  // Carousel navigation
+
+
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.querySelector('.videos-grid');
   const leftBtn = document.querySelector('.video-nav.left');
   const rightBtn = document.querySelector('.video-nav.right');
-  
+  if (!grid) return;
+
   const videos = grid.querySelectorAll('.video-card');
   const videoCount = videos.length;
   const visibleCount = 3; // عرض 3 فيديوهات
@@ -358,8 +366,38 @@ if (!zoomAction || !zoomNote || !zoomSchedule) {
 
   // تهيئة أول عرض
   updateCarousel();
-})();
 
+  // Video modal
+  const modal = document.getElementById('video-modal');
+  const modalVideo = document.getElementById('modal-video');
+  const modalClose = modal.querySelector('.modal-close');
+
+  function openModal(src) {
+    modalVideo.src = src;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    modalVideo.play().catch(()=>{});
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    modalVideo.pause();
+    modalVideo.removeAttribute('src');
+    modalVideo.load();
+  }
+
+  grid.addEventListener('click', e => {
+    const btn = e.target.closest('.video-thumb');
+    if (!btn) return;
+    e.preventDefault();
+    openModal(btn.dataset.src);
+  });
+
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+});
 
 // ===== Facebook Testimonials Integration =====
 (function() {
